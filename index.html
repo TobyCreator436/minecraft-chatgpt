@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#17251d">
+  <title>Gptcraft — Block World</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game"></div>
+
+  <section id="mainMenu" class="screen">
+    <div class="brand"><div class="brand-cube">G</div><div><h1>GPTCRAFT</h1><p>BUILD YOUR OWN WORLD</p></div></div>
+    <div class="menu-card">
+      <h2>Welcome to your world</h2>
+      <p class="muted">A little blocky sandbox. A limitless canvas.</p>
+      <button id="playBtn" class="primary">Create / Play World</button>
+      <button id="settingsBtn">Settings</button>
+      <div class="menu-foot">Single-player creative sandbox</div>
+    </div>
+    <div class="version">GPTCRAFT • WEB EDITION</div>
+  </section>
+
+  <section id="worldMenu" class="screen hidden">
+    <div class="panel">
+      <button class="back" data-back="mainMenu">← Back</button>
+      <h2>Create a world</h2>
+      <label>World name<input id="worldName" maxlength="24" value="My Block World"></label>
+      <label>World style<select id="worldStyle"><option value="plains">Green plains</option><option value="desert">Warm desert</option><option value="snow">Snowy world</option></select></label>
+      <label>Game mode<select id="gameMode"><option value="creative">Creative</option><option value="survival">Survival (relaxed)</option></select></label>
+      <button id="createWorldBtn" class="primary">Create world</button>
+      <p class="muted small">Your world is saved automatically in this browser.</p>
+    </div>
+  </section>
+
+  <section id="settingsMenu" class="screen hidden">
+    <div class="panel">
+      <button class="back" data-back="mainMenu">← Back</button>
+      <h2>Settings</h2>
+      <label>Mouse sensitivity <input id="sensitivity" type="range" min="0.3" max="2" step="0.1" value="1"></label>
+      <label>Render distance <select id="renderDistance"><option value="12">Low</option><option value="18" selected>Balanced</option><option value="24">High</option></select></label>
+      <label class="toggle"><input id="soundToggle" type="checkbox" checked> Sound effects</label>
+      <button id="saveSettings" class="primary">Save settings</button>
+    </div>
+  </section>
+
+  <div id="hud" class="hidden">
+    <div class="top-left"><span class="dot"></span><span id="worldLabel">My Block World</span><span class="mode-tag" id="modeLabel">CREATIVE</span></div>
+    <div id="crosshair"><i></i><b></b></div>
+    <div id="hotbar"></div>
+    <div class="hint" id="desktopHint">WASD move · Space jump/fly · Mouse look · Left click break · Right click place · E inventory · Esc menu</div>
+    <div class="mobile-controls">
+      <div class="mobile-pad"><button data-move="forward">▲</button><div><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div></div>
+      <div class="mobile-actions"><button id="mobileJump">↑</button><button id="mobileBreak">Break</button><button id="mobilePlace">Place</button></div>
+    </div>
+    <button id="inventoryBtn" class="inventory-button">Inventory <span>E</span></button>
+  </div>
+
+  <section id="inventory" class="overlay hidden">
+    <div class="inventory-panel">
+      <div class="panel-head"><h2>Blocks & Items</h2><button id="closeInventory">✕</button></div>
+      <p class="muted small">Choose a block for your hotbar.</p>
+      <div id="blockGrid"></div>
+    </div>
+  </section>
+
+  <section id="pauseMenu" class="overlay hidden">
+    <div class="pause-panel">
+      <h2>Game paused</h2>
+      <button id="resumeBtn" class="primary">Back to game</button>
+      <button id="pauseSettingsBtn">Settings</button>
+      <button id="saveQuitBtn">Save & quit to title</button>
+      <button id="restartBtn" class="danger">Restart world</button>
+    </div>
+  </section>
+
+  <section id="commandBox" class="hidden">
+    <div class="command-inner"><span>/</span><input id="commandInput" autocomplete="off" spellcheck="false" placeholder="type a command…"><small>Enter to run · Esc to close</small></div>
+    <div id="commandHelp">Try: <b>gamemode creative</b>, <b>time day</b>, <b>give grass</b>, <b>help</b></div>
+  </section>
+  <div id="toast"></div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
